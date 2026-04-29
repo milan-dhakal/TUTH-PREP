@@ -1,0 +1,583 @@
+
+<style>
+*{box-sizing:border-box;}
+.root{padding:.75rem 0;font-family:var(--font-sans);}
+.masthead{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.1rem 1.25rem;margin-bottom:1.25rem;border:.5px solid var(--color-border-tertiary);}
+.masthead h1{font-size:17px;font-weight:500;margin:0 0 3px;color:var(--color-text-primary);}
+.masthead p{font-size:12px;color:var(--color-text-secondary);margin:0;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;}
+.tab{font-size:12px;padding:5px 12px;border-radius:20px;border:.5px solid var(--color-border-secondary);cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-primary);transition:all .15s;}
+.tab.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary);}
+.panel{display:none;}.panel.active{display:block;}
+.sec-hdr{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--color-text-secondary);margin:1.5rem 0 .6rem;padding-top:.75rem;border-top:.5px solid var(--color-border-tertiary);}
+.sec-hdr:first-child{margin-top:0;border-top:none;}
+.qcard{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:.7rem;overflow:hidden;}
+.qh{display:flex;align-items:flex-start;gap:9px;padding:.8rem 1rem;cursor:pointer;user-select:none;}
+.qh:hover{background:var(--color-background-secondary);}
+.qnum{min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;margin-top:1px;}
+.cl .qnum{background:#E6F1FB;color:#0C447C;}
+.mg .qnum{background:#EAF3DE;color:#27500A;}
+.bh .qnum{background:#FAEEDA;color:#633806;}
+.sc .qnum{background:#EEEDFE;color:#3C3489;}
+.et .qnum{background:#FAECE7;color:#712B13;}
+.qt{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.5;flex:1;}
+.badge{font-size:10px;padding:2px 7px;border-radius:20px;flex-shrink:0;margin-top:2px;white-space:nowrap;}
+.bcl{background:#E6F1FB;color:#185FA5;}
+.bmg{background:#EAF3DE;color:#3B6D11;}
+.bbh{background:#FAEEDA;color:#854F0B;}
+.bsc{background:#EEEDFE;color:#534AB7;}
+.bet{background:#FAECE7;color:#993C1D;}
+.arr{font-size:13px;color:var(--color-text-secondary);flex-shrink:0;margin-top:2px;transition:transform .18s;}
+.arr.open{transform:rotate(180deg);}
+.qb{display:none;padding:0 1rem 1rem;border-top:.5px solid var(--color-border-tertiary);}
+.qb.open{display:block;}
+.albl{font-size:10px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.07em;text-transform:uppercase;margin:.8rem 0 .35rem;}
+.atxt{font-size:13px;color:var(--color-text-primary);line-height:1.75;}
+.tip{border-left:2px solid #1D9E75;padding:.55rem .8rem;margin-top:.8rem;font-size:12px;color:var(--color-text-secondary);line-height:1.65;background:var(--color-background-secondary);}
+.tip b{color:var(--color-text-primary);font-weight:500;}
+.src{font-size:11px;color:var(--color-text-secondary);margin-top:.65rem;padding-top:.55rem;border-top:.5px solid var(--color-border-tertiary);font-style:italic;}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1rem;}
+.ld{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary);}
+.ldot{width:8px;height:8px;border-radius:50%;}
+/* Glossary */
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.65rem;margin-top:.5rem;}
+.gc{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.8rem .95rem;}
+.gt{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.ga{font-size:10px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500;}
+.gd{font-size:12px;color:var(--color-text-secondary);line-height:1.65;}
+.gn{font-size:11px;color:#0F6E56;margin-top:4px;font-style:italic;}
+/* progress bar */
+.prog-bar{width:100%;height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:1.25rem;}
+.prog-fill{height:3px;border-radius:2px;background:var(--color-text-primary);transition:width .3s;}
+/* tip box at bottom */
+.finaltip{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin-top:1.25rem;font-size:12.5px;color:var(--color-text-secondary);line-height:1.75;border:.5px solid var(--color-border-tertiary);}
+.finaltip b{color:var(--color-text-primary);font-weight:500;}
+</style>
+
+<div class="root">
+<div class="masthead">
+  <h1>TUTH Technical Assistant – Nutrition (Dietitian) · Complete Interview Masterguide</h1>
+  <p>35 questions across 7 sections + 20-term glossary. Click any question to expand. Use tabs to navigate sections.</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('all',this)">All (35)</div>
+  <div class="tab" onclick="switchTab('nep',this)">🇳🇵 Nepal Context</div>
+  <div class="tab" onclick="switchTab('clin',this)">Clinical</div>
+  <div class="tab" onclick="switchTab('icu',this)">ICU & Surgery</div>
+  <div class="tab" onclick="switchTab('disease',this)">Disease-specific</div>
+  <div class="tab" onclick="switchTab('kitchen',this)">Kitchen & Mgmt</div>
+  <div class="tab" onclick="switchTab('ethics',this)">Ethics & Prof.</div>
+  <div class="tab" onclick="switchTab('glos',this)">📖 Glossary</div>
+</div>
+
+<div id="prog" class="prog-bar"><div class="prog-fill" id="progfill" style="width:0%"></div></div>
+
+<div class="legend">
+  <div class="ld"><div class="ldot" style="background:#378ADD"></div>Clinical</div>
+  <div class="ld"><div class="ldot" style="background:#639922"></div>Kitchen/Mgmt</div>
+  <div class="ld"><div class="ldot" style="background:#BA7517"></div>Behavioral</div>
+  <div class="ld"><div class="ldot" style="background:#7F77DD"></div>Scenario</div>
+  <div class="ld"><div class="ldot" style="background:#D85A30"></div>Ethics</div>
+</div>
+
+<!-- ===== ALL PANEL ===== -->
+<div class="panel active" id="panel-all">
+
+<div class="sec-hdr">Section 1 — Nepal nutrition landscape & context (Q1–Q3)</div>
+
+<div class="qcard cl" data-sections="nep clin">
+  <div class="qh" onclick="tog(this)"><div class="qnum">1</div>
+  <div class="qt">Nepal faces a "double burden of malnutrition." What does this mean and how does it affect your work at TUTH?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Nepal simultaneously faces undernutrition and overnutrition. Research published in PLOS ONE (2022) using Global Burden of Disease data shows that while DALYs due to protein-energy malnutrition have been declining, high BMI is on an increasing trend, particularly among males. Nepal has the highest PEM death rate in South Asia at 5.22 per 100,000 people. Meanwhile, obesity is increasing steadily, indicating a nutritional transition. At TUTH as a tertiary referral centre, I will encounter both extremes: severely malnourished patients from rural areas and metabolic syndrome patients from urban Kathmandu. My clinical plans must be tailored for both ends — treating undernutrition aggressively in wards while counselling weight management for chronic disease patients in OPD.</div>
+    <div class="tip"><b>Key stat:</b> According to NDHS 2022, approximately 10% of women aged 20–49 are underweight while 26% are overweight or obese — classic double burden. Nepal loses an estimated 2–3% of GDP (USD 250–375 million) annually due to vitamin and mineral deficiencies alone.</div>
+    <div class="src">Source: Pradhananga et al., PLOS ONE 2022 (PMC9521909); NDHS 2022; Nutrition Reviews, Oxford Academic 2023</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="nep clin">
+  <div class="qh" onclick="tog(this)"><div class="qnum">2</div>
+  <div class="qt">What are the most prevalent micronutrient deficiencies in Nepal and how would you address them in a hospital clinical setting?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Nepal's primary micronutrient deficiencies include: (1) Iron deficiency anaemia — highly prevalent particularly in women of reproductive age and children under 5. NDHS 2022 reports 52% maternal anaemia prevalence. Hookworm, malaria, and Vitamin A deficiency are contributing factors in the plains (Terai). Clinical management: iron supplementation alongside Vitamin C-rich foods to enhance absorption; treat underlying causes. (2) Vitamin A deficiency (VAD) — declining but still present in young children. Associated with night blindness and increased infection risk. (3) Iodine deficiency — largely controlled through Nepal's successful iodised salt programme, though some hilly communities remain affected. (4) Zinc deficiency — contributes to stunting, impaired immunity, and diarrhoea in children. (5) Vitamin D deficiency — emerging concern, particularly in urban and elderly populations with reduced sun exposure. In hospital practice, I would screen for these deficiencies routinely using biochemical markers (serum ferritin, haemoglobin, serum albumin, Vitamin D levels), address them through food-first approaches using locally available foods, and prescribe supplementation when dietary correction alone is insufficient.</div>
+    <div class="tip"><b>Nepal programme to mention:</b> Baal Vita — Nepal's micronutrient powder (MNP) programme for children 6–23 months containing 15 micronutrients including iron, zinc, Vitamin A, D, and iodine. Shows national commitment to addressing micronutrient deficiency.</div>
+    <div class="src">Source: PMC4897390 (Micronutrient Deficiency Nepal); PMC6585661 (Baal Vita MNP Nepal); Indian Journal of Pediatrics, Iron & Iodine Nepal 2015</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="nep disease">
+  <div class="qh" onclick="tog(this)"><div class="qnum">3</div>
+  <div class="qt">A patient from a remote hill district who speaks only Nepali/local dialect doesn't understand your dietary instructions. How do you ensure compliance?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Effective communication is central to dietary compliance, especially in Nepal's diverse population. My approach: (1) Language — conduct counselling in Nepali using simple, plain language. Avoid jargon: instead of "potassium restriction," say "ali matra alu, kera khanu hos." Engage a family member who can reinforce instructions at home. (2) Visual aids — use picture-based food guides showing local Nepali foods in correct portion sizes. Food models or actual bowls are more effective than verbal descriptions alone. (3) Build on existing food patterns — rather than prescribing unfamiliar foods, modify the patient's existing dal-bhat-tarkari pattern to meet therapeutic goals. This is more practical and achievable in a village setting. (4) Written materials in Nepali — provide a simple printed diet sheet in Nepali script the patient can take home. (5) Involve the caregiver — in Nepal, family members often prepare food; counselling the caregiver (mother, spouse) is as important as counselling the patient. (6) Follow-up plan — arrange an outpatient follow-up date; provide a contact number for questions. The Ho-DIRECT Nepal trial (Lancet 2024) successfully used verbo-pictorial leaflets with household measures for Nepali diabetic patients, achieving significant HbA1c reduction.</div>
+    <div class="tip"><b>Cultural note:</b> Mentioning regional food habits — Makai dhedo (western hills), Tongba (Limbu communities), sel roti (festive occasions) — demonstrates genuine cultural competence that will impress the panel.</div>
+    <div class="src">Source: Ho-DIRECT Nepal, Lancet Regional Health 2024 (PMC11381750); Himalayas.app Clinical Dietitian Interview Guide</div>
+  </div>
+</div>
+
+<div class="sec-hdr">Section 2 — Nutrition assessment & screening (Q4–Q6)</div>
+
+<div class="qcard cl" data-sections="clin">
+  <div class="qh" onclick="tog(this)"><div class="qnum">4</div>
+  <div class="qt">How would you perform a nutritional assessment for a newly admitted patient at TUTH?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">I would use the structured ADIME framework — Assessment, Diagnosis, Intervention, Monitoring, and Evaluation. Assessment has four components: (1) Anthropometric — weight, height, BMI, mid-upper arm circumference (MUAC), body composition where possible; (2) Biochemical — serum albumin, pre-albumin, haemoglobin, blood glucose, kidney and liver function tests, electrolytes; (3) Clinical — physical signs of deficiency such as oedema, muscle wasting (temporal and thenar), skin changes, hair loss, and medication review for drug-nutrient interactions; (4) Dietary history — 24-hour recall or food frequency questionnaire incorporating the patient's typical Nepali diet (dal-bhat, gundruk, fermented foods, seasonal vegetables). Cultural and economic barriers to food intake should also be assessed. I would use the NRS-2002 (in hospitalised adults) or MUST to triage patients by nutritional risk, prioritising high-risk cases for immediate intervention.</div>
+    <div class="tip"><b>Nepal tip:</b> Many patients from rural areas cannot recall portion sizes in standard measures. Use familiar local measures — muto (fistful), chutki (pinch), one bowl (katori) — to improve recall accuracy.</div>
+    <div class="src">Source: ESPEN Clinical Nutrition Guidelines; PMC9228435 (Malnutrition Screening & Assessment)</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="clin">
+  <div class="qh" onclick="tog(this)"><div class="qnum">5</div>
+  <div class="qt">Which nutrition screening tool would you use on a newly admitted adult patient at TUTH and why? How does screening differ from full assessment?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Screening and assessment are two different but complementary steps. Screening is a quick first-line process to identify patients at nutritional risk; assessment is a detailed follow-up to quantify the type and degree of malnutrition. For hospitalised adult patients, ESPEN recommends NRS-2002 (Nutritional Risk Screening 2002), which considers BMI, recent weight loss, reduced dietary intake, and disease severity. A score ≥3 indicates nutritional risk. MUST (Malnutrition Universal Screening Tool) is another strong option — a published meta-analysis in Clinical Nutrition (2024) shows MUST has sensitivity of 84% and specificity of 85% against the SGA reference standard. In low-resource settings like Nepal, MUST may be more practical because it requires fewer data points. For elderly patients, MNA-SF (Mini Nutritional Assessment Short Form) is preferred. Once a patient screens at risk, I proceed to full assessment using SGA or GLIM (Global Leadership Initiative on Malnutrition) criteria, incorporating anthropometrics, biochemistry, clinical signs, and dietary history. This two-step pathway ensures limited dietitian time is directed toward those who need it most.</div>
+    <div class="tip"><b>TUTH implementation:</b> The gold standard system is training nurses to conduct MUST screening on admission — with automatic dietitian referral for at-risk patients. This maximises coverage in a busy tertiary hospital.</div>
+    <div class="src">Source: ESPEN Guidelines; PMC9228435; Clinical Nutrition Journal meta-analysis 2024; PMC7356988</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="clin">
+  <div class="qh" onclick="tog(this)"><div class="qnum">6</div>
+  <div class="qt">What is Medical Nutrition Therapy (MNT)? How does it differ from general dietary advice? Give a clinical example from Nepal.</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Medical Nutrition Therapy (MNT) is an evidence-based approach to treating medical conditions through individualised dietary interventions based on a patient's clinical, biochemical, and personal data. It differs fundamentally from general dietary advice, which is broad and non-personalised (e.g. "eat more vegetables"). MNT is: (1) Individualised — based on specific lab values, disease stage, medications, comorbidities, and food preferences; (2) Goal-oriented — with measurable outcomes such as target HbA1c, albumin level, or wound healing rate; (3) Monitored — with defined follow-up to assess response and adjust the plan; (4) Evidence-based — rooted in clinical nutrition guidelines (ESPEN, ASPEN). Nepal example: The first randomised controlled trial on dietitian-led MNT in Nepal, published in The Lancet Regional Health Southeast Asia (2023) and funded by Nepal's University Grants Commission, proved that dietitian-led dietary intervention significantly reduced HbA1c and fasting blood glucose in Nepali type 2 diabetic patients. This demonstrates that MNT is not just a Western concept — it has been proven effective in our own Nepali hospital context.</div>
+    <div class="src">Source: Academy of Nutrition and Dietetics; Lancet Southeast Asia RCT Nepal 2023 (PMC10667281); Dietetics Academy overview</div>
+  </div>
+</div>
+
+<div class="sec-hdr">Section 3 — ICU, critical care & surgical nutrition (Q7–Q10)</div>
+
+<div class="qcard sc" data-sections="icu">
+  <div class="qh" onclick="tog(this)"><div class="qnum">7</div>
+  <div class="qt">A post-operative patient in ICU is intubated and cannot eat orally. How do you approach their nutrition support?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">In critically ill intubated patients, enteral nutrition (EN) is the preferred route over parenteral nutrition. Evidence shows EN started within 24–48 hours of ICU admission reduces infection rates, length of stay, and mechanical ventilation days. A retrospective study published in PMC (2024) showed that implementing a dietitian-led early EN protocol reduced the time to start enteral feeding from 59.8 hours to 41.9 hours, with significantly improved outcomes. My approach: (1) Initiate early EN — nasogastric or nasoduodenal feeding within 24–48 hours after haemodynamic stabilisation; (2) Energy targets — start with approximately 70% of estimated energy expenditure in the early phase (permissive underfeeding), then advance to full target by day 3–4 (25–30 kcal/kg/day); (3) Protein — aim to meet 100% of protein needs (1.2–2.0 g/kg/day) even during early underfeeding, as protein supports wound healing and immune function; (4) Parenteral nutrition — initiate promptly for high-risk patients who cannot tolerate adequate EN; low-risk patients can safely wait up to 7 days; (5) Daily monitoring — gastric residual volumes, blood glucose, electrolytes, and signs of aspiration; (6) ICU team participation — contribute to daily ward rounds, advising on evidence-based nutritional treatment plans, setting nutritional goals, and providing ongoing monitoring.</div>
+    <div class="tip"><b>TUTH tip:</b> As a teaching hospital, ICU ward rounds include interns and residents. Clearly explaining nutrition rationale at the bedside builds your credibility as a valued team member.</div>
+    <div class="src">Source: SCCM/ASPEN Critical Care Nutrition Guidelines 2022; PMC6693112 (Dietitians in Critical Care); PMC11225280 (Dietitian-led early EN protocol)</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="icu">
+  <div class="qh" onclick="tog(this)"><div class="qnum">8</div>
+  <div class="qt">What are the nutritional requirements of a severely burned patient? How does burn nutrition differ from other critical care?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Burn injury triggers the most extreme hypermetabolic response of any trauma or medical condition — more prolonged and intense than surgery or sepsis. Without adequate nutrition, a patient with severe burns can lose up to one-quarter of their body weight in the first three weeks. Key principles: (1) Energy — the caloric formula for burns is 25 kcal/kg/day PLUS 40 kcal per percentage of Total Body Surface Area (TBSA) burned per day. This far exceeds standard ICU requirements. However, overfeeding must also be avoided — a calorie surplus above 120% of goal increases carbon dioxide production and can cause ventilator dependence. (2) Target EN rate should be achieved within 48 hours of admission, with 80–120% of kcal goal met from hospital day 3 onward. (3) Protein — extremely high: 1.5–2.0 g/kg/day or more to support wound healing, prevent muscle catabolism, and maintain immune function. The body loses protein dramatically through wound exudate. Positive nitrogen balance is the therapeutic goal. (4) Micronutrients — Vitamin C (antioxidant, collagen synthesis), Zinc (wound healing), Vitamin A (epithelialisation), and copper. (5) Route — early EN is strongly preferred; tube feeding to the duodenum reduces aspiration risk in burn patients with high nasogastric residuals. (6) Monitoring — weekly weight, nitrogen balance, albumin, prealbumin, wound healing progress.</div>
+    <div class="tip"><b>At TUTH:</b> The emergency and plastic surgery departments handle burn cases. Demonstrating knowledge of burn nutrition shows you can contribute across multiple wards, not just medicine/OPD.</div>
+    <div class="src">Source: PMC11571818 (Burn Nutrition Review); Phoenix Society Nutrition Tips for Burn Patients; Surgical Clinics of North America (burn muscle loss data)</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="icu">
+  <div class="qh" onclick="tog(this)"><div class="qnum">9</div>
+  <div class="qt">A post-surgical patient is recovering from a major abdominal operation. What is your nutritional plan to support wound healing and recovery?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Perioperative nutrition is a critical but often overlooked aspect of surgical care. Nearly half of surgical patients suffer from some degree of malnutrition, which worsens outcomes. My approach follows the ERAS (Enhanced Recovery After Surgery) framework: (1) Preoperative — if the patient is malnourished before surgery, a minimum 7–14 days of nutritional support is recommended before elective surgery to reduce postoperative complications. Even for emergency patients, documenting nutritional status at admission guides post-op management. (2) Immediate post-op — encourage oral intake as early as possible (within 24 hours for most surgeries); early oral feeding reduces infection risk, shortens hospital stay, and improves gut function. (3) Energy — 30–35 kcal/kg/day; protein — 1.5–2.0 g/kg/day (ESPEN and ERAS guidelines). Protein supports tissue repair, collagen synthesis for wound closure, and immune function — protein needs can increase by up to 250% during wound healing phases. (4) Key micronutrients for wound healing — Vitamin C (500 mg/day; essential for collagen synthesis), Zinc (promotes cell division and tissue repair), Vitamin A (promotes epithelialisation). (5) Route — oral route preferred; if inadequate (less than 60% of target met orally), supplement with oral nutritional supplements (ONS) or initiate tube feeding. (6) Monitor — weight, wound healing progress, protein intake, albumin, and prealbumin trends. (7) In Nepali food terms — high-protein modifications: extra dal, egg at every meal, dahi (yogurt), fish. Add amla (Vitamin C source) or lemon with meals.</div>
+    <div class="src">Source: Orgain Healthcare (ERAS protein guidelines); PMC10874171 (Nutrition & Wound Healing comprehensive review); ANFP wound healing nutrition guidelines</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="icu">
+  <div class="qh" onclick="tog(this)"><div class="qnum">10</div>
+  <div class="qt">A malnourished child under 5 is admitted to the paediatric ward. Describe your nutritional management including the risk of refeeding syndrome.</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Under-5 malnutrition remains the highest burden age group for PEM in Nepal at 912 DALYs per 100,000. Management follows the WHO/UNICEF Severe Acute Malnutrition (SAM) protocol: (1) Stabilisation phase (days 1–2) — treat hypoglycaemia (blood glucose below 3 mmol/L), hypothermia, and dehydration using ORS or ReSoMal. Start F-75 therapeutic milk at 100 kcal/kg/day. Do NOT increase feeds rapidly — risk of refeeding syndrome. (2) Refeeding syndrome — when nutrition is reintroduced too rapidly in severely malnourished patients, a surge of insulin drives phosphate, potassium, and magnesium into cells, causing dangerous electrolyte shifts — hypophosphataemia, cardiac arrhythmias, and potentially death. Prevention: start feeds slowly at 50–75% of target, monitor electrolytes every 1–2 days, supplement phosphate, potassium, and magnesium proactively. (3) Transition phase (days 3–7) — switch to F-100 therapeutic milk as appetite returns. (4) Rehabilitation phase — introduce RUTF (ready-to-use therapeutic food) or locally prepared energy-dense foods. In Nepal, lito (roasted flour mixed with oil and sugar) or sato flour products are culturally acceptable and energy-dense. (5) Caregiver education — discharge with clear, simple Nepali-language counselling on complementary feeding and hygiene to prevent relapse.</div>
+    <div class="tip"><b>Important:</b> Refeeding syndrome applies to adults too — any patient who has been starved or severely restricted for more than 5 days is at risk when nutrition is reintroduced. Always start slow and monitor electrolytes.</div>
+    <div class="src">Source: WHO SAM Treatment Guidelines; Pradhananga et al., PLOS ONE 2022 (Nepal under-5 PEM burden)</div>
+  </div>
+</div>
+
+<div class="sec-hdr">Section 4 — Disease-specific clinical nutrition (Q11–Q18)</div>
+
+<div class="qcard sc" data-sections="disease">
+  <div class="qh" onclick="tog(this)"><div class="qnum">11</div>
+  <div class="qt">A patient with CKD stage 4 and diabetes is admitted. How do you formulate their diet in the context of Nepali food habits?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">CKD stage 4 with diabetes requires careful balance of multiple restrictions. My approach: (1) Protein — restrict to 0.6–0.8 g/kg/day of high biological value protein (eggs, milk). Dal, the staple protein in Nepal, is relatively high in potassium and phosphorus, so portions must be carefully managed. (2) Carbohydrates — focus on low glycaemic index sources; distribute intake evenly to manage blood sugar. Avoid refined carbohydrates and sugary drinks. (3) Potassium — restrict high-potassium foods: bananas, oranges, potatoes, spinach, tomatoes. Teach the patient the leaching technique — cut vegetables small, soak in water for 2–4 hours, boil and discard water — this reduces potassium by up to 50%. (4) Phosphorus — limit dairy, nuts, seeds, whole grains; instruct patient to avoid phosphate additives in processed foods; separate phosphate binders from meals as prescribed. (5) Sodium — restrict to less than 2 g/day. In Nepal specifically: avoid pickle (achar), gundruk (fermented leafy vegetable — very high in sodium and potassium), sinki, and salty snacks. (6) Fluid — adjust based on urine output, oedema, and serum sodium. Monitor labs: creatinine, BUN, potassium, phosphorus, HbA1c, and haemoglobin regularly.</div>
+    <div class="tip"><b>Nepal-specific:</b> Gundruk and sinki are beloved traditional fermented foods but extremely high in sodium and potassium — patients must receive specific, culturally sensitive counselling about these foods rather than a general "avoid salty foods" instruction.</div>
+    <div class="src">Source: KDOQI Clinical Practice Guidelines; ESPEN 2021 CKD Nutrition Guidelines</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="disease">
+  <div class="qh" onclick="tog(this)"><div class="qnum">12</div>
+  <div class="qt">How would you manage nutrition in a patient with liver cirrhosis and hepatic encephalopathy?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Hepatic encephalopathy requires a nuanced approach — the old practice of severely restricting protein is now outdated and harmful. Current ESPEN guidelines recommend: (1) Adequate protein — 1.2–1.5 g/kg/day even in encephalopathy. Protein restriction worsens sarcopenia, which is itself a driver of further encephalopathy. Branched-chain amino acid (BCAA)-enriched supplements may help if standard protein is not tolerated. (2) Energy — 35–40 kcal/kg/day. Small, frequent meals (4–6 per day) are important to reduce fasting periods and muscle breakdown from gluconeogenesis. A late-evening snack with complex carbohydrates (rice, roti) is specifically recommended in ESPEN guidelines to reduce overnight fasting. (3) Sodium — restrict if ascites is present; less than 2 g/day. (4) For NAFLD/fatty liver — encourage gradual weight loss through caloric restriction and physical activity; low-carbohydrate diet modification. (5) Alcohol — in Nepal, alcohol-related liver disease is common in certain communities. Counselling must address alcohol cessation clearly but sensitively. (6) Monitoring — serum ammonia, albumin, prothrombin time, ascites, and mental status changes.</div>
+    <div class="src">Source: ESPEN Guideline on Clinical Nutrition in Liver Disease (PMC6723806); ESPEN 2019 Liver Disease Guidelines</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="disease nep">
+  <div class="qh" onclick="tog(this)"><div class="qnum">13</div>
+  <div class="qt">A patient with type 2 diabetes asks how to manage blood sugar through diet using locally available Nepali foods. How do you counsel them?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">There is now strong evidence from Nepal itself. The Ho-DIRECT Nepal trial (Lancet Regional Health Southeast Asia, 2024) conducted at a Kathmandu diabetes clinic used traditional Nepali foods at approximately 850 kcal/day for 8 weeks to achieve meaningful blood glucose reduction, using verbo-pictorial leaflets with household measures. A separate Lancet RCT (2023), funded by Nepal's University Grants Commission — the first such trial in Nepal — showed dietitian-led intervention significantly reduced HbA1c and fasting blood glucose. My counselling: (1) Portion control — use the quarter plate model: quarter carbohydrate (bhat), quarter protein (dal, egg, fish), half plate vegetables (tarkari); (2) Lower-GI alternatives — replace white rice with par-boiled or red rice; mix maize (makai) with rice; increase barley (jau); (3) Increase fibre — more green vegetables (saag, tarkari), bitter gourd (karela) has documented blood glucose-lowering properties; (4) Protein at each meal — dal, fish, eggs, dahi slow glucose absorption; (5) Avoid — white bread, chiura (beaten rice), mithai (sweets), sugary drinks, excess ghee; (6) Meal timing — eat at regular intervals; distribute carbohydrates evenly across 3 meals; (7) Self-monitoring — track fasting and post-meal glucose; review HbA1c every 3 months.</div>
+    <div class="src">Source: Ho-DIRECT Nepal, Lancet 2024 (PMC11381750); Lancet Nepal RCT 2023 (PMC10667281)</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="disease nep">
+  <div class="qh" onclick="tog(this)"><div class="qnum">14</div>
+  <div class="qt">A pulmonary tuberculosis patient is severely underweight. How do you manage their nutrition alongside TB treatment?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">TB and malnutrition have a bidirectional relationship — malnutrition weakens immunity and increases TB risk, while TB causes catabolism, poor appetite, and further weight loss. Management: (1) Energy and protein — high-energy (35–40 kcal/kg/day) and high-protein (1.2–1.5 g/kg/day) diet to combat catabolism and support immune recovery. In Nepali food terms: increase dal portions, add eggs daily, include milk and dahi, use ghee or mustard oil liberally. (2) Micronutrients — Vitamins A, D, C, zinc, and iron are particularly critical in TB. Address anaemia with iron-rich foods (saag, til/sesame, liver) alongside Vitamin C (amla, lemon) to enhance absorption. (3) Anti-TB drug interactions — isoniazid (INH) depletes Vitamin B6 (pyridoxine); ensure adequate B6 intake or supplementation to prevent peripheral neuropathy. Rifampicin reduces Vitamin D absorption — monitor and supplement. (4) Appetite stimulation — small, frequent meals; familiar, warm, palatable Nepali foods. Absolutely avoid alcohol, which worsens liver toxicity from anti-TB drugs. (5) Weight monitoring — target gain of 0.5–1 kg per week; adjust caloric intake based on weight trend throughout the 6-month treatment course.</div>
+    <div class="tip"><b>TUTH importance:</b> TB is among the top 10 clinical conditions at TUTH. Familiarity with the National TB Programme (NTP) guidelines and drug-nutrient interactions will strongly impress the interview panel.</div>
+    <div class="src">Source: WHO Nutrition Guidelines for TB; Nepal National TB Programme (NTP); ESPEN Clinical Nutrition Guidelines</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="disease">
+  <div class="qh" onclick="tog(this)"><div class="qnum">15</div>
+  <div class="qt">A cancer patient on chemotherapy is experiencing nausea, mucositis, and severe weight loss. How do you manage their nutrition?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Cancer cachexia combined with chemotherapy side effects is a severe nutritional challenge. Key principles: (1) Address symptoms first — for nausea: small, frequent meals; cold or room-temperature foods (hot foods worsen nausea); ginger tea; coordinate anti-emetic timing with meals. For mucositis: soft, moist, non-acidic, non-spicy foods — dahi, mashed potato, soft overcooked rice, custard, smooth soups; avoid citrus, tomato, spicy achar, hot foods. (2) Energy and protein targets — 25–35 kcal/kg/day and 1.2–1.5 g protein/kg/day. Given poor intake, oral nutritional supplements (ONS) high in calories and protein are essential between meals. Evidence shows ONS have significant clinical benefits including reduced complications, reduced hospital readmissions, and improved body weight in malnourished patients. (3) Escalate if needed — if oral intake is insufficient (less than 60% of requirements), escalate to enteral nutrition; parenteral nutrition only when the gut cannot be used. (4) Assessment tool — use PG-SGA (Patient-Generated Subjective Global Assessment), the validated tool specifically for oncology patients, to track response to intervention. (5) Caregiver education — advise on fortifying dal-bhat with extra ghee/oil and eggs to increase energy density without increasing volume.</div>
+    <div class="tip"><b>Key concept:</b> Cancer cachexia involves ongoing muscle loss that cannot be fully reversed by increased caloric intake — this distinguishes it from simple starvation and requires realistic, honest goal-setting with patients and families.</div>
+    <div class="src">Source: ESPEN Guidelines on Clinical Nutrition in Cancer 2021; Abbott Nutrition/Malnutrition Pathway (ONS evidence); PMC10934243 (Oncology screening tools)</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="disease nep">
+  <div class="qh" onclick="tog(this)"><div class="qnum">16</div>
+  <div class="qt">A pregnant woman in the antenatal ward has gestational diabetes AND anaemia simultaneously. How do you manage her nutrition?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Gestational diabetes with concurrent anaemia is a very common and challenging combination in Nepal — NDHS 2022 reports 52% maternal anaemia prevalence. Key management: (1) GDM diet — moderate carbohydrate restriction with emphasis on low-GI foods; distribute carbohydrates across 3 main meals and 2–3 small snacks; reduce white rice portions; plenty of green vegetables. Blood glucose targets: fasting below 5.3 mmol/L, 1-hour post-meal below 7.8 mmol/L. (2) Anaemia management — increase iron-rich foods: saag (leafy greens), til (sesame), dried fruits, meat, fish, eggs. Always combine with Vitamin C sources (amla, lime) at the same meal to enhance non-haem iron absorption. Advise a 1-hour gap after meals before tea/coffee — tannins inhibit iron absorption. Teach the patient this specific cultural behaviour change. (3) Supplement strategy — separate iron and calcium supplements by at least 2 hours as calcium competes with iron for absorption. Folate and Vitamin B12 are essential for anaemia and fetal neural development. (4) Caloric needs — GDM does not mean severe restriction. Pregnancy requires an additional 300 kcal/day in the second and third trimester. Goal is glycaemic control, not weight loss. (5) Nepali food modification — replace white rice with red/brown rice (higher iron, lower GI); add methi (fenugreek) and palungo (spinach) to dal; reduce refined sweets such as jilebi and sel roti; include amla chutney as a Vitamin C source.</div>
+    <div class="src">Source: WHO Antenatal Nutrition Guidelines; Nepal NDHS 2022; ESPEN Diabetes Nutrition Guidelines; Clinical trial NCT06810440 (Nepal preconception anaemia study)</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="disease">
+  <div class="qh" onclick="tog(this)"><div class="qnum">17</div>
+  <div class="qt">A post-stroke patient has dysphagia and cannot safely swallow normal food textures. How do you manage their nutritional needs?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Post-stroke dysphagia risks aspiration pneumonia, malnutrition, and dehydration — all serious complications. Management is multidisciplinary: (1) Swallowing assessment first — refer to speech-language pathology for a formal assessment (water swallow test or volume-viscosity swallow test) to determine safe food texture and liquid consistency. (2) IDDSI framework — prescribe textures using the International Dysphagia Diet Standardisation Initiative (IDDSI) 8-level framework. Most stroke patients require Level 4 (puréed) to Level 6 (soft and bite-sized) foods and thickened liquids. (3) Nepal-specific adaptation — traditional Nepali foods can be modified: rice overcooked to soft mash, dal is naturally semi-liquid, vegetables puréed, egg is naturally soft. Dahi (yogurt) and kheer (rice pudding) are culturally familiar soft options. (4) Nutritional adequacy — texture-modified diets are often lower in energy and protein than regular diets. Always calculate actual intake and supplement with energy-dense puréed foods or ONS if needed. A published RCT showed individualized nutritional support with modified texture diet improved swallowing function and maintained nutritional status in post-stroke dysphagia patients. (5) If oral intake is insufficient — initiate nasogastric tube feeding targeting early enteral nutrition within 24–48 hours in acute stroke. (6) Reassess weekly — advance textures as swallowing recovery progresses.</div>
+    <div class="src">Source: PMC9043655 (Frontiers Nutrition, Post-stroke Dysphagia RCT); IDDSI Framework PubMed 27913916; Lancet Neurology Dysphagia 2024</div>
+  </div>
+</div>
+
+<div class="qcard cl" data-sections="disease">
+  <div class="qh" onclick="tog(this)"><div class="qnum">18</div>
+  <div class="qt">What is sarcopenia? What nutritional role does the dietitian play in its prevention and management in elderly patients?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Sarcopenia is the progressive, generalised loss of skeletal muscle mass and strength associated with ageing, increasing risk of falls, fractures, disability, and death. It is distinct from but often co-exists with malnutrition. Research in Clinical Nutrition (2020) shows that elderly patients at high nutritional risk by MUST are 2.5 times more likely to have sarcopenia than those at low risk, making nutritional screening a gateway to sarcopenia identification. At TUTH's medicine and orthopaedic wards, elderly patients admitted for fractures, post-surgery, or cardiac conditions are particularly vulnerable. Nutritional management: (1) Protein — 1.2–1.5 g/kg/day of high-quality protein distributed throughout the day. Protein at each meal (20–30 g per meal) maximises muscle protein synthesis more effectively than one large protein-rich meal. (2) Leucine — the amino acid leucine specifically stimulates muscle protein synthesis; found in eggs, dairy, soy, and legumes. (3) Vitamin D — deficiency is common in elderly Nepalis (indoor lifestyle, high-altitude cold winters). Adequate Vitamin D is essential for muscle function and bone health — found in eggs, fortified milk, and sunlight exposure. (4) Physical activity — nutrition alone is insufficient; collaborate with physiotherapy for resistance exercises alongside nutritional intervention. (5) Simple bedside monitoring — handgrip strength and MUAC are validated, low-cost proxies for muscle function.</div>
+    <div class="src">Source: PMC7356988 (MUST & sarcopenia, Clinical Nutrition 2020); ESPEN Sarcopenia Guidelines; EWGSOP2 Consensus 2019</div>
+  </div>
+</div>
+
+<div class="sec-hdr">Section 5 — Kitchen management & procurement (Q19–Q25)</div>
+
+<div class="qcard mg" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">19</div>
+  <div class="qt">As the dietitian, you are also responsible for the hospital kitchen's daily procurement. How would you manage this efficiently while ensuring nutritional quality?</div>
+  <span class="badge bmg">Management</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Effective hospital kitchen procurement requires balancing nutrition, safety, cost, and sustainability. My approach: (1) Needs assessment — forecast daily meal requirements based on patient census, ward occupancy, and diet types (regular, therapeutic, texture-modified). Adjust procurement daily based on actual admissions, discharges, and dietary order changes. (2) Vendor management — maintain an approved vendor list with quality criteria; negotiate contracts defining food specifications (freshness, grade, nutritional composition). Prefer local suppliers for fresh, seasonal ingredients — this improves nutritional value and reduces cost. In Nepal, seasonal availability is important (spinach in winter, tomatoes in season, etc.). (3) Nutritional value for money — the BDA explicitly states that cost is not the only procurement criterion; dietitians must check the nutritional composition of purchased food against standards. Low-cost items that don't meet nutritional standards are a false economy. (4) Inventory control — implement a FIFO (First In, First Out) stock rotation system; track stock levels, monitor expiry dates, minimise waste; maintain par-level registers. (5) Records and accountability — maintain procurement registers, purchase orders, goods received notes, and quality inspection records. As a public institution, TUTH procurement follows Nepal's Public Procurement Act 2063 — transparency and documentation are mandatory. (6) Budget awareness — develop and track departmental food budget; analyse costs by diet type and patient day.</div>
+    <div class="tip"><b>Nepal law:</b> TUTH, as a government hospital, operates under the Public Procurement Act 2063 and Public Procurement Regulations 2064. Demonstrating awareness of this legal framework in your answer will strongly impress the interview panel.</div>
+    <div class="src">Source: BDA Nutrition Digest Ch.6 (Food Procurement); FSM.How Hospital Food Services; Lyons Health Labs Cost Control 2025</div>
+  </div>
+</div>
+
+<div class="qcard mg" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">20</div>
+  <div class="qt">What food safety systems would you implement in the hospital kitchen to protect immunocompromised patients?</div>
+  <span class="badge bmg">Management</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Hospital patients — especially immunocompromised, elderly, post-operative, and chemotherapy patients — are far more vulnerable to foodborne illness than healthy individuals. The standard system I would implement is HACCP (Hazard Analysis Critical Control Points): (1) Temperature control — frozen foods below -18°C, refrigerated items at 0–5°C. Maintain temperature logs at every stage. Hot foods served above 60°C, cold foods below 5°C. (2) Time controls — prepared food served within defined timeframes; reheating generally prohibited as it promotes bacterial growth and nutrient loss. (3) Cross-contamination prevention — separate storage and preparation areas for raw and cooked foods; colour-coded cutting boards; separate equipment for allergen-restricted therapeutic diets. (4) Personal hygiene — mandatory handwashing protocols, food handler health checks, exclusion of sick staff from kitchen. (5) Pest control — regular audits, pest-free storage areas, deep cleaning schedules. (6) Staff training — all kitchen staff trained on HACCP principles and food safety SOPs. Written records of all control points maintained for audit by food control authorities. (7) Nepal-specific risk — kitchen water quality: arrange regular water testing and use treated water. Seasonal food safety risks (food spoilage in Nepal's hot monsoon season) must be specifically managed through more frequent temperature monitoring and shorter storage times in summer months.</div>
+    <div class="src">Source: FSM.How Hospital Food Services (HACCP standards); BDA Nutrition Digest Ch.6; ScienceDirect Hospital Food Service overview</div>
+  </div>
+</div>
+
+<div class="qcard mg" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">21</div>
+  <div class="qt">How would you plan a weekly therapeutic diet menu that accommodates both regular and special diet patients at TUTH?</div>
+  <span class="badge bmg">Management</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Hospital menu planning is a complex coordination task. My approach: (1) Diet classification — establish a diet manual with defined diet types: general/regular, soft, puréed, low sodium, diabetic, renal, high protein, low fat, post-operative liquid, allergen-specific. Each diet type has defined nutrient targets. (2) Cultural acceptability — in Nepal, the staple meal pattern is dal-bhat-tarkari. Therapeutic diets must be adapted to this pattern, not replaced wholesale with unfamiliar foods. Example: a diabetic diet can be dal-bhat with portion-controlled rice, reduced oil in tarkari, and extra green vegetables. A renal diet modifies familiar foods through the leaching technique rather than introducing foreign items. (3) Cyclical menus — develop a 7–10 day rotating menu to reduce monotony, improve compliance, and simplify procurement planning. (4) Texture-modified diets — for dysphagia patients, offer soft and puréed versions of regular meals following IDDSI levels. (5) Coordination — the menu must be co-developed with the head cook, reviewed by nursing staff for patient preferences, and clinically validated by the medical team. As one reference states, food given to in-patients must reflect their social culture, food preferences, metabolic requirements, and palatability — not just the clinical prescription. (6) Costing — calculate per-patient meal cost and align with the departmental food budget.</div>
+    <div class="src">Source: INFLIBNET Hospital Food Service eBook (Ch: Hospital Food Service); BDA Food Service Dietitian Role Ch.2; ScienceDirect Hospital Food Service</div>
+  </div>
+</div>
+
+<div class="qcard mg" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">22</div>
+  <div class="qt">How would you reduce food waste in TUTH's hospital kitchen while staying within budget and meeting patient nutritional needs?</div>
+  <span class="badge bmg">Management</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Food waste in hospitals is a significant financial and ethical issue — research shows hospitals discard up to 30% of prepared meals. My strategy: (1) Accurate meal forecasting — track daily patient census, planned discharges, admissions, and diet type orders. Prepare only what is needed; avoid over-production. Use historical consumption data to refine forecasts. (2) Leftover and near-expiry management — implement FIFO stock rotation; repurpose near-expiry ingredients on the same day (e.g., overripe vegetables used in dal or soup). (3) Cost savings from dietitian involvement — a published case study (PMC6998356) demonstrated that a food service dietitian checking expiry dates and improving kitchen-ward communication led to 5% savings from the medical food budget annually. Re-evaluating serve sizes in high-protein diets while retaining nutritional adequacy generated major annual cost savings at one hospital. (4) Portion standardisation — use standardised recipes with defined portion sizes for each diet type; weigh portions during high-volume preparation. (5) Patient-centred ordering — where possible, offer patients a limited daily food choice (e.g., two vegetable options); this improves acceptance and reduces plate waste. (6) Plate waste audit — periodically audit how much food patients leave uneaten; use this data to identify unpopular items to replace in the menu. (7) Prioritise locally grown, seasonal produce — research shows upstream procurement decisions (buying seasonal and local) are pivotal in reducing food waste and costs.</div>
+    <div class="src">Source: PMC6998356 (Food service dietitian cost savings case study); PMC12106006 (Frontiers Nutrition 2025); reusables.com zero-waste hospital food guide</div>
+  </div>
+</div>
+
+<div class="qcard mg" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">23</div>
+  <div class="qt">How would you train and supervise kitchen staff to ensure consistent compliance with therapeutic diet prescriptions and hygiene standards?</div>
+  <span class="badge bmg">Management</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Kitchen staff training is a core part of the dietitian's management role. My approach: (1) Visual diet manual — develop and distribute a clearly illustrated diet manual in Nepali showing each diet type, restrictions, portion sizes, and example meals. Visuals are more useful than written text for kitchen staff. (2) Induction training — all new kitchen staff receive orientation covering: purpose of each therapeutic diet (why low-salt matters for heart patients, why diabetic diet matters), HACCP principles, personal hygiene, temperature control, and cross-contamination prevention. (3) Diet prescription communication flow — establish a clear system: ward nurse or dietitian completes a diet prescription form → form goes to kitchen → head cook assigns correct diet to patient tray → checker verifies before dispatch. This prevents errors such as sending a regular meal to a diabetic patient. (4) Regular refresher training — monthly or quarterly in-service training using real examples of near-misses or food safety incidents to make training relevant. (5) Daily kitchen rounds — conduct daily rounds: observe food preparation, taste food for palatability, check temperatures, verify therapeutic diet labels match trays. Create an open reporting culture where staff can flag errors without fear. (6) Performance review — include diet protocol adherence in staff performance appraisal. Good leadership in this role, as research notes, requires technical competence so that staff respect and follow the dietitian's guidance.</div>
+    <div class="src">Source: BDA Nutrition Digest Ch.2 (Role of Food Service Dietitian); Dietetics Academy Management responsibilities; ScienceDirect Hospital Food Service</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">24</div>
+  <div class="qt">The hospital kitchen runs out of a key ingredient mid-week due to a supply failure. How do you manage this emergency while protecting patient nutritional care?</div>
+  <span class="badge bsc">Scenario</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Supply chain challenges require immediate structured problem-solving: (1) Rapid assessment — identify which diet types are affected and whether a suitable nutritional substitute is available from current stock. Example: if spinach (saag) runs out, substitute with another green leafy vegetable of similar nutritional profile (methi, mustard greens, cauliflower leaves). If eggs are unavailable, substitute with paneer, dahi, or extra dal for protein. (2) Emergency procurement — contact the approved alternate vendor immediately for emergency delivery. A key principle: always maintain at least 2–3 approved vendors per food category to prevent single-supplier dependency — this is standard supply chain risk management. Supply chain management in hospital food service requires managing unpredictable product availability and substitutions. (3) Communication for therapeutic diet patients — for specialised patients (renal, diabetic, allergen-restricted), notify the nursing team and dietitian colleague of the substitution so clinical staff can assess whether it is appropriate for that specific patient. (4) Documentation — record the shortage event, reason, substitute used, and nutritional impact in the procurement log for accountability and future planning. (5) Prevention — review the inventory management system: are par-level stock triggers set appropriately? Are orders placed with adequate lead time? Build this event into the department's risk register and develop an emergency menu for common ingredient shortage scenarios.</div>
+    <div class="src">Source: Fooda.com Hospital Food Supply Chain 2025; BDA Nutrition Digest Ch.6; Lyons Health Labs Cost Control Strategies</div>
+  </div>
+</div>
+
+<div class="qcard mg" data-sections="kitchen">
+  <div class="qh" onclick="tog(this)"><div class="qnum">25</div>
+  <div class="qt">How would you use oral nutritional supplements (ONS) in hospital practice? When are they indicated and what is the evidence for their use?</div>
+  <span class="badge bmg">Management</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Oral Nutritional Supplements (ONS) are supplementary food products for special medical purposes, taken in addition to regular food. They are the first escalation step when dietary advice and food fortification alone are insufficient. Indications: patients with MUST score ≥2; those unable to meet ≥60% of nutritional requirements orally; post-surgical patients; cancer patients during chemotherapy; elderly malnourished patients; and patients with swallowing difficulties who need energy-dense fluids. Evidence: a meta-analysis confirms ONS have significant clinical benefits — increased energy and protein intake, reduced complications (pressure ulcers, poor wound healing, infections), reduced hospital readmissions, and improved body weight and grip strength. Clinical benefits are typically seen with 300–900 kcal/day (1–3 ONS servings per day). Critically, evidence shows ONS do not reduce normal food intake — they are additive. At TUTH, where commercially produced ONS may be expensive or unavailable, I would also develop locally formulated energy-dense supplements: lito-based drinks, milk with added sato flour and sugar, or fortified rice pudding (kheer) that can provide similar benefits at lower cost. I would monitor patient adherence, preferences, and clinical response at each review. ONS should be given when patients most feel like taking them — between meals, as a snack, or before bed — rather than forcing them at mealtimes when appetite may already be poor.</div>
+    <div class="tip"><b>Nepal context:</b> Commercial ONS brands may not always be affordable for all patients. Developing locally appropriate energy-dense food supplements using familiar Nepali ingredients is both practical and culturally appropriate.</div>
+    <div class="src">Source: Abbott Nutrition ONS evidence summary; Malnutrition Pathway (malnutritionpathway.co.uk); Cochrane Review: Dietary Advice with/without ONS 2021</div>
+  </div>
+</div>
+
+<div class="sec-hdr">Section 6 — Ethics, professionalism & teamwork (Q26–Q30)</div>
+
+<div class="qcard et" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">26</div>
+  <div class="qt">A terminally ill patient's family insists on force-feeding him despite the patient's own wish to eat only minimal food. How do you handle this ethically?</div>
+  <span class="badge bet">Ethics</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">This question centres on patient autonomy — a cornerstone of medical ethics. My approach: (1) Patient's rights first — a competent adult patient has the right to make decisions about their own nutrition, including limiting intake. Forcing food on a patient against their will is a violation of patient autonomy and dignity. (2) Open family meeting — arrange a meeting with the attending physician, nursing staff, and family to explain that in terminal illness, the body's reduced capacity to process nutrition is a natural physiological process. Forcing food can cause discomfort, aspiration, nausea, and distress — it does not prolong life meaningfully in end-stage disease. (3) Shift the goal — in palliative and end-of-life care, nutrition goals shift from curative to comfort care. The aim becomes quality of life: offering small amounts of preferred, culturally meaningful foods for comfort and pleasure, rather than aggressive nutritional intervention. (4) Acknowledge family's emotions — families who insist on feeding are usually expressing love and fear of "giving up." Acknowledging this empathetically while educating about the physiological reality is far more effective than direct conflict. (5) Document and escalate — record the discussion, patient's expressed wishes, and agreed plan clearly in the medical notes. Involve the hospital ethics committee if conflict persists. In Nepal's context, where family involvement in medical decisions is culturally very strong, this requires particular sensitivity.</div>
+    <div class="src">Source: ESPEN Ethical Guidelines for Clinical Nutrition; Academy of Nutrition and Dietetics Code of Ethics 2018; WHO Palliative Care Guidelines</div>
+  </div>
+</div>
+
+<div class="qcard et" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">27</div>
+  <div class="qt">You discover a kitchen vendor has been supplying substandard food items and you suspect a kickback arrangement. What do you do?</div>
+  <span class="badge bet">Ethics</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">This is a question about professional integrity and institutional accountability: (1) Document the evidence — before any action, document the quality discrepancies clearly: record dates, batch numbers, type and degree of non-compliance (underweight items, off-specification quality), and compare with purchase order specifications and contractual terms. (2) Patient safety first — if substandard food poses a risk to patient health (contaminated, spoiled, below required nutritional standard), remove it from the kitchen immediately and arrange replacement from an alternate supplier. (3) Internal reporting — report findings through the proper institutional channel: first to my immediate supervisor or department head; submit a formal written complaint. As a public institution, TUTH operates under Nepal's Public Procurement Act 2063, which has clear provisions against corruption, collusion, and fraudulent practices in procurement. (4) Do not resolve informally — if a kickback arrangement is suspected, resolving it informally would make me complicit. The matter must be escalated through the administrative hierarchy, and if institutional channels fail, the Commission for Investigation of Abuse of Authority (CIAA), Nepal's anti-corruption body, has jurisdiction. (5) Personal integrity — I would ensure I never accept gifts, commissions, or benefits from vendors under any circumstances. Maintaining transparency in procurement is not just a legal requirement — it is the ethical foundation of trust in a public health institution that serves vulnerable patients.</div>
+    <div class="src">Source: Nepal Public Procurement Act 2063; CIAA Nepal mandate; BDA Nutrition Digest Ch.6 Procurement Ethics; Academy of Nutrition and Dietetics Code of Ethics</div>
+  </div>
+</div>
+
+<div class="qcard bh" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">28</div>
+  <div class="qt">A senior physician disagrees with your recommendation to initiate enteral feeding early in an ICU patient. How do you handle this professional disagreement?</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">I would approach this as a collaborative clinical discussion, not a confrontation. (1) Listen first — understand the physician's specific concerns. They may have clinical information I lack (haemodynamic instability, planned procedure, aspiration risk). Listening first demonstrates respect and builds trust. (2) Present evidence respectfully — explain the evidence-based rationale clearly: SCCM/ASPEN guidelines recommend initiating enteral nutrition within 24–48 hours of ICU admission because it reduces infection rates, length of stay, and mechanical ventilation days. A published RCT showed that a dietitian-led early EN protocol reduced time to initiate feeding from 59.8 hours to 41.9 hours with improved outcomes. (3) Propose a compromise — if the physician has specific concerns, suggest a conservative approach: trophic/minimal enteral feeding initially (10–20 ml/hour) with clearly defined monitoring parameters that we both agree on to assess tolerance. (4) Participate actively in team decisions — research clearly states that for dietitians to be influential in ICU, they must participate when important decisions are being made during ward rounds, handovers, and MDT meetings. My role is not to override the physician but to be the expert nutrition voice on the team. (5) Document my recommendation — regardless of the outcome, document my nutritional recommendation in the patient notes. This ensures clinical accountability and creates a record for review if the patient's nutritional status deteriorates.</div>
+    <div class="src">Source: PMC6693112 (Dietitians in Critical Care — A Fundamental Role); PMC11225280 (Dietitian-led EN protocol RCT); SCCM/ASPEN ICU Nutrition Guidelines 2022</div>
+  </div>
+</div>
+
+<div class="qcard bh" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">29</div>
+  <div class="qt">TUTH is a teaching hospital. How would you contribute to nutrition education for medical students, interns, and junior doctors?</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">One of the most impactful things a hospital dietitian can do in a teaching institution is elevate nutrition knowledge among the broader medical team — because doctors at all levels make diet-related orders daily. My contribution: (1) Ward round participation — actively join ward rounds and use each patient case as a teaching moment: explaining why I recommend a specific diet, what the nutritional targets are, and how we will monitor outcomes. Informal bedside teaching is powerful for interns and residents. (2) Intern orientation — request an allocated slot during intern orientation to explain: how to write a diet prescription correctly, when to refer to the dietitian, what constitutes nutritional risk, and the principles of common therapeutic diets. (3) Case-based seminars — offer monthly 30-minute nutrition case seminars covering high-prevalence conditions at TUTH: malnutrition, TB, diabetes, CKD, post-operative nutrition. Invite interns and junior doctors; make them interactive with real cases. (4) Quick reference materials — develop a laminated "Nutrition Quick Reference Card" for junior doctors listing diet prescription indications, referral criteria, and nutrition targets for 6–8 common conditions. (5) Research collaboration — actively seek to co-author or support nutrition research at TUTH, contributing to Nepal's growing clinical nutrition evidence base. TUTH's dual role as a teaching and research hospital makes this uniquely possible.</div>
+    <div class="src">Source: PMC6693112 (ICU Dietitian teaching role); ScienceDirect Hospital Food Service; BDA Role of Food Service Dietitian</div>
+  </div>
+</div>
+
+<div class="qcard bh" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">30</div>
+  <div class="qt">How do you prioritise your workload on a day when you have 10 new referrals, a kitchen emergency, and an OPD clinic simultaneously?</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">This question tests time management and the ability to manage the dual clinical-management role realistically. (1) Triage clinical referrals by urgency — review referral slips and prioritise: ICU/critical care patients first (nutritional delay causes direct harm); post-operative patients within 24 hours; newly admitted malnourished or high-risk patients; stable chronic patients can be reviewed later in the day. (2) Delegate the kitchen issue — if the emergency is a procurement or preparation problem, delegate immediate handling to the senior kitchen staff or head cook and request a status report within 30 minutes. Personally intervene only if it requires clinical nutrition expertise (e.g., a therapeutic diet substitution decision). (3) Communicate with OPD — inform the OPD nurse coordinator; request a 30–45 minute delay in starting the outpatient clinic. Patient safety in inpatient care always takes priority over OPD schedule. (4) Daily work planning — start each day with a written priority list: urgent (must do today), important (should do today), routine (can defer). Review unfinished tasks at day end and reschedule. (5) Long-term system solution — the sustainable answer to this overload is building systems: SOPs for kitchen staff that reduce routine dietitian involvement; nurse-led screening that filters only high-risk patients for dietitian review; structured OPD scheduling with realistic appointment slots. A well-run department should be able to function smoothly when the dietitian is occupied with a clinical emergency.</div>
+    <div class="src">Source: Dietetics Academy Management & Leadership competencies; ASPEN Standards of Practice; BDA Food Service Dietitian Role</div>
+  </div>
+</div>
+
+<div class="sec-hdr">Section 7 — Additional advanced questions (Q31–Q35)</div>
+
+<div class="qcard cl" data-sections="disease clin">
+  <div class="qh" onclick="tog(this)"><div class="qnum">31</div>
+  <div class="qt">What are Oral Nutritional Supplements (ONS)? When would you recommend them and what are the alternatives in a low-resource setting like Nepal?</div>
+  <span class="badge bcl">Clinical</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">ONS are energy- and nutrient-dense food products for special medical purposes, consumed orally in addition to regular meals. They are indicated when dietary counselling and food fortification alone are insufficient to meet nutritional requirements. Typical indications: MUST score ≥2; intake below 60% of requirements for more than 5 days; post-surgical, cancer, elderly malnourished, or dysphagic patients needing energy-dense liquid options. Evidence confirms ONS increase energy and protein intake, reduce complications including pressure ulcers and poor wound healing, reduce hospital readmissions, and improve body weight and functional outcomes. Clinical benefits are typically seen with 300–900 kcal/day. In Nepal's low-resource context, commercially produced ONS (Ensure, Fresubin, Pentasure, etc.) may not always be affordable or available. Practical local alternatives I would develop and standardise in TUTH's diet manual: (1) Fortified milk drink — full-fat milk with added sato flour (nutritious roasted flour), sugar, and ghee; (2) Kheer (rice pudding) enriched with milk powder and ghee for energy-dense soft calories; (3) Lito-based drink — roasted flour (lito) mixed with warm water or milk, sugar, and oil; (4) Dahi with banana and honey for easily absorbed carbohydrate and protein. I would calculate the nutritional content of these local preparations and document them in a standardised recipe format for consistent kitchen preparation.</div>
+    <div class="src">Source: Abbott Nutrition ONS review; Malnutrition Pathway (malnutritionpathway.co.uk); Cochrane Review: Dietary Advice with/without ONS 2021; Ho-DIRECT Nepal (local food-based approaches)</div>
+  </div>
+</div>
+
+<div class="qcard bh" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">32</div>
+  <div class="qt">How would you keep yourself updated with the latest evidence-based nutrition guidelines and apply them in a resource-limited hospital setting?</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Staying current is a professional obligation, especially in a rapidly evolving field. My approach: (1) Journal subscriptions and databases — access ESPEN Clinical Nutrition journal, The Lancet Regional Health Southeast Asia (very relevant to Nepal), PubMed, and Cochrane Library. TUTH's affiliation with the Institute of Medicine, Tribhuvan University gives access to academic databases — I would fully utilise this resource. (2) Professional organisations — maintain membership in the Nutritionist and Dietitian Association of Nepal (NuDAN) and follow updates from ESPEN, ASPEN, and the Academy of Nutrition and Dietetics. (3) Conferences and workshops — attend at least one nutrition-focused conference per year (SECON, NuDAN annual events, WHO/UNICEF Nepal health seminars). (4) Critical appraisal — not all new research should immediately change practice. I would evaluate study design, population relevance (preferably South Asian data), and guideline endorsement before updating clinical protocols. Research conducted in Nepal — such as the Lancet RCT on dietitian-led diabetes MNT — is particularly directly applicable. (5) Applying in resource-limited settings — adapt evidence-based recommendations to local food availability, cultural norms, and budget. For example, the HACCP principle is internationally standard but must be practically adapted to TUTH's kitchen infrastructure. The goal is not to replicate high-income country protocols verbatim but to apply the underlying evidence-based principles using locally available resources.</div>
+    <div class="src">Source: PMC10667281 (Nepal dietitian RCT); BDA Professional Development resources; ESPEN guideline update process</div>
+  </div>
+</div>
+
+<div class="qcard sc" data-sections="disease nep">
+  <div class="qh" onclick="tog(this)"><div class="qnum">33</div>
+  <div class="qt">Tell us about yourself and why you specifically want to work at TUTH as a Technical Assistant in Nutrition.</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Structure your answer with three clear elements — who you are, what you bring, and why TUTH specifically. Example: "I hold a B.Sc. in Nutrition and Dietetics from [your institution under Tribhuvan University]. During my studies and clinical training, I gained hands-on experience in both clinical nutrition — managing patients with diabetes, CKD, malnutrition, and post-operative conditions — and institutional food service management, including diet planning, menu preparation, and kitchen supervision. I am particularly drawn to TUTH because it is Nepal's premier tertiary referral hospital and the principal teaching hospital of the Institute of Medicine. Working here means I can contribute to the most complex and challenging nutrition cases referred from across Nepal, collaborate with a multidisciplinary team of specialists, participate in medical research, and contribute to training the next generation of healthcare professionals. TUTH's dual mandate — clinical excellence and academic teaching — aligns perfectly with my ambition to grow not just as a practitioner but as a contributor to Nepal's growing clinical nutrition evidence base. I am fully aware that this role carries both clinical and management responsibilities in the hospital kitchen, and I see this dual role as an opportunity to make a comprehensive impact on patient nutritional care — at the bedside and through the quality of every meal that leaves the TUTH kitchen."</div>
+    <div class="tip"><b>Preparation:</b> Personalise this answer with specific experiences from your own clinical training. The panel will ask follow-up questions based on what you mention — only cite experiences you can discuss in depth.</div>
+    <div class="src">Source: TUTH institutional profile; Institute of Medicine, TU mandate; Nepal clinical nutrition research landscape</div>
+  </div>
+</div>
+
+<div class="qcard bh" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">34</div>
+  <div class="qt">What are your strengths and weaknesses as a dietitian, and how would you address your weaknesses in this role at TUTH?</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">Be honest and strategic. Example strengths relevant to this role: "My key strengths are: (1) Clinical nutrition knowledge anchored in evidence — I follow ESPEN and ASPEN guidelines and am familiar with Nepal-specific research, including the Lancet diabetes MNT trial conducted in Kathmandu; (2) Cultural competence — I understand the Nepali food culture deeply, which allows me to make therapeutic diets that patients will actually follow rather than abandon; (3) Organisation and attention to detail — important for managing procurement records, diet prescriptions, and kitchen safety systems simultaneously." For weaknesses, demonstrate self-awareness and a growth plan: "An area I am actively developing is my experience with parenteral nutrition management — while I understand the principles and indications thoroughly from my studies, I have had limited direct clinical exposure to PN protocols. At TUTH's ICU, I would prioritise learning from the clinical team and seek mentorship from senior physicians and pharmacists on PN prescription specifics in the first months. I am also aware that working in a large institution like TUTH will expose me to the complexity of public procurement systems — I intend to familiarise myself thoroughly with Nepal's Public Procurement Act and TUTH's internal procurement procedures in my first weeks." This type of answer demonstrates honesty, self-awareness, and a proactive approach — all highly valued qualities in a public sector professional.</div>
+    <div class="src">Source: ASPEN Standards of Practice for Dietitians; Academy of Nutrition and Dietetics Competencies</div>
+  </div>
+</div>
+
+<div class="qcard bh" data-sections="ethics">
+  <div class="qh" onclick="tog(this)"><div class="qnum">35</div>
+  <div class="qt">Where do you see yourself in 5 years and how does this role at TUTH fit into your long-term career goals?</div>
+  <span class="badge bbh">Behavioral</span><div class="arr">▼</div></div>
+  <div class="qb">
+    <div class="albl">Model answer</div>
+    <div class="atxt">"In five years, I see myself as a well-established clinical dietitian at TUTH who has made measurable contributions to patient nutritional care — both at the bedside and through the hospital kitchen operations. Specifically, I would like to: (1) Establish a systematic nutrition screening programme at TUTH — implementing MUST or NRS-2002 on all adult admissions, with automatic dietitian referral for at-risk patients, reducing the number of patients who go unscreened; (2) Develop a comprehensive diet manual and standard operating procedures for the hospital kitchen tailored to TUTH's patient population and Nepal's food culture; (3) Contribute to at least one published nutrition research study — TUTH's affiliation with the Institute of Medicine provides a unique academic platform, and I would like to contribute original data to Nepal's growing clinical nutrition evidence base, perhaps investigating malnutrition prevalence on admission or the effectiveness of locally formulated ONS; (4) Pursue further specialisation — possibly a postgraduate degree or specialty certification in critical care nutrition or clinical dietetics, with TUTH's teaching environment as the foundation; (5) Mentor junior dietitians and nutrition students who rotate through TUTH for clinical training. This role is not just a job for me — it is the opportunity to build something meaningful for Nepal's nutrition landscape from within the country's most respected clinical institution."</div>
+    <div class="src">Source: Academy of Nutrition and Dietetics Career Framework; TUTH institutional research mandate (Institute of Medicine, TU)</div>
+  </div>
+</div>
+
+</div><!-- end panel-all -->
+
+<!-- ===== FILTERED PANELS ===== -->
+<div class="panel" id="panel-nep"><div id="nep-content"></div></div>
+<div class="panel" id="panel-clin"><div id="clin-content"></div></div>
+<div class="panel" id="panel-icu"><div id="icu-content"></div></div>
+<div class="panel" id="panel-disease"><div id="disease-content"></div></div>
+<div class="panel" id="panel-kitchen"><div id="kitchen-content"></div></div>
+<div class="panel" id="panel-ethics"><div id="ethics-content"></div></div>
+
+<!-- ===== GLOSSARY PANEL ===== -->
+<div class="panel" id="panel-glos">
+<div class="sec-hdr" style="margin-top:0;border-top:none;">Key clinical nutrition terms — 20 definitions</div>
+<div class="gg">
+  <div class="gc"><div class="gt">Malnutrition Universal Screening Tool</div><div class="ga">MUST</div><div class="gd">A validated 3-step tool assessing BMI, unplanned weight loss, and acute disease effect to classify patients as low, medium, or high nutritional risk. ESPEN recommends it for community and hospital outpatient settings. Sensitivity 84%, specificity 85% vs SGA.</div><div class="gn">Use: first-line screening on ward admission at TUTH.</div></div>
+  <div class="gc"><div class="gt">Nutritional Risk Screening 2002</div><div class="ga">NRS-2002</div><div class="gd">ESPEN's recommended screening tool for hospitalised adults. Considers BMI, recent weight loss, dietary intake reduction, and disease severity score. Total score ≥3 = nutritional risk → dietitian referral required.</div><div class="gn">Preferred for inpatients at tertiary hospitals like TUTH.</div></div>
+  <div class="gc"><div class="gt">Subjective Global Assessment</div><div class="ga">SGA</div><div class="gd">A comprehensive nutritional assessment combining medical history (weight change, dietary intake, GI symptoms, functional capacity) and physical examination (muscle wasting, fat loss, oedema). Classifies patients as well-nourished (A), mildly malnourished (B), or severely malnourished (C).</div></div>
+  <div class="gc"><div class="gt">Global Leadership Initiative on Malnutrition</div><div class="ga">GLIM</div><div class="gd">International consensus malnutrition diagnostic criteria: requires ≥1 phenotypic criterion (weight loss, low BMI, reduced muscle mass) AND ≥1 aetiologic criterion (reduced intake or inflammation/disease). The current global gold standard for malnutrition diagnosis.</div></div>
+  <div class="gc"><div class="gt">Medical Nutrition Therapy</div><div class="ga">MNT</div><div class="gd">Individualised, evidence-based nutritional intervention to manage a specific medical condition. Includes assessment, diagnosis, intervention, and monitoring. Distinct from general dietary advice — it is a clinical treatment with measurable, monitored goals.</div><div class="gn">Proven effective for T2 diabetes in Nepal (Lancet RCT 2023).</div></div>
+  <div class="gc"><div class="gt">Hazard Analysis Critical Control Points</div><div class="ga">HACCP</div><div class="gd">A systematic food safety management system identifying biological, chemical, and physical hazards in food production and establishing critical control points to prevent harm. Mandatory for hospital kitchens. Covers procurement → storage → preparation → serving.</div><div class="gn">Must be implemented and documented at TUTH hospital kitchen.</div></div>
+  <div class="gc"><div class="gt">International Dysphagia Diet Standardisation Initiative</div><div class="ga">IDDSI</div><div class="gd">An 8-level framework (Level 0–7) standardising terminology for texture-modified foods and thickened liquids for patients with dysphagia. Level 0 = thin liquid, Level 7 = regular easy-to-chew food. Used to prevent aspiration in post-stroke and other patients globally.</div></div>
+  <div class="gc"><div class="gt">Enteral Nutrition</div><div class="ga">EN</div><div class="gd">Delivery of nutrients directly into the gastrointestinal tract via a feeding tube (nasogastric, nasoduodenal, or gastrostomy). Preferred over PN when the gut is functional. Should be initiated within 24–48 hours in ICU. Preserves gut barrier integrity and reduces infection risk.</div><div class="gn">Preferred over PN — cheaper, safer, protects gut integrity.</div></div>
+  <div class="gc"><div class="gt">Parenteral Nutrition</div><div class="ga">PN / TPN</div><div class="gd">Intravenous delivery of nutrients (glucose, amino acids, lipids, vitamins, minerals) bypassing the gut entirely. Used when EN is not feasible or insufficient. Higher cost and infection risk than EN. Total Parenteral Nutrition (TPN) = all nutrition intravenously.</div></div>
+  <div class="gc"><div class="gt">Refeeding Syndrome</div><div class="ga">RFS</div><div class="gd">A potentially fatal metabolic complication when nutrition is reintroduced too rapidly in severely malnourished or starved patients. Rapid insulin release drives phosphate, potassium, and magnesium into cells causing dangerous electrolyte shifts, cardiac arrhythmias, and seizures.</div><div class="gn">High risk in SAM children and chronically starved adults at TUTH.</div></div>
+  <div class="gc"><div class="gt">Protein-Energy Malnutrition</div><div class="ga">PEM</div><div class="gd">Deficiency of both calories and protein. Includes kwashiorkor (protein deficiency with oedema) and marasmus (both calorie and protein deficiency, severe wasting). Nepal has the highest PEM death rate in South Asia at 5.22 per 100,000 people.</div><div class="gn">Nepal's most critical nutrition disease burden.</div></div>
+  <div class="gc"><div class="gt">Glycated Haemoglobin</div><div class="ga">HbA1c</div><div class="gd">Reflects average blood glucose over the past 2–3 months. Used to diagnose (≥48 mmol/mol or 6.5%) and monitor diabetes. A primary biomarker in dietitian-led diabetes management. The Nepal Lancet RCT showed dietitian intervention significantly reduced HbA1c.</div><div class="gn">Target in diabetes MNT; review every 3 months in OPD.</div></div>
+  <div class="gc"><div class="gt">ADIME Framework</div><div class="ga">ADIME</div><div class="gd">The Nutrition Care Process documentation model: Assessment → Diagnosis → Intervention → Monitoring → Evaluation. The standard structure for dietitian clinical notes in hospital medical records. Ensures systematic, reproducible nutritional care.</div></div>
+  <div class="gc"><div class="gt">Sarcopenia</div><div class="ga">—</div><div class="gd">Progressive, generalised loss of skeletal muscle mass and strength associated with ageing. Diagnosed by EWGSOP2 criteria (low muscle mass + low strength or low physical performance). Nutritional intervention: protein 1.2–1.5 g/kg/day + Vitamin D + resistance exercise.</div><div class="gn">Common in elderly inpatients at TUTH medicine and orthopaedic wards.</div></div>
+  <div class="gc"><div class="gt">Double Burden of Malnutrition</div><div class="ga">DBM</div><div class="gd">Coexistence of undernutrition and overnutrition (overweight/obesity) in the same population or community. Nepal is experiencing this nutritional transition — PEM declining but obesity rising, particularly in males and urban populations. Drives different clinical needs simultaneously.</div><div class="gn">Core concept framing all dietitian work in Nepal today.</div></div>
+  <div class="gc"><div class="gt">First In, First Out</div><div class="ga">FIFO</div><div class="gd">A stock rotation system where older stock is used before newer stock. Critical in hospital kitchen management to prevent expiry of perishable food items and reduce wastage. Part of standard procurement and inventory management practice under the kitchen management role.</div></div>
+  <div class="gc"><div class="gt">Cancer Cachexia</div><div class="ga">—</div><div class="gd">A complex metabolic syndrome associated with cancer characterised by ongoing skeletal muscle loss (with or without fat loss) that cannot be fully reversed by conventional nutritional support alone. Worsened by chemotherapy side effects. Requires specific nutritional and oncology multidisciplinary management.</div></div>
+  <div class="gc"><div class="gt">Patient-Generated Subjective Global Assessment</div><div class="ga">PG-SGA</div><div class="gd">A validated nutritional assessment tool specifically designed for oncology patients. Part completed by the patient (dietary intake, symptoms, functional status) and part by the clinician (physical examination). The standard for cancer nutrition assessment — used to prioritise and guide nutrition intervention.</div></div>
+  <div class="gc"><div class="gt">Enhanced Recovery After Surgery</div><div class="ga">ERAS</div><div class="gd">A multimodal, evidence-based perioperative care protocol designed to reduce surgical complications and speed recovery. Includes early oral feeding within 24 hours post-operatively, pre-operative nutritional optimisation, early mobilisation, and minimising fasting periods. Protein target: 1.5–2.0 g/kg/day.</div></div>
+  <div class="gc"><div class="gt">Oral Nutritional Supplements</div><div class="ga">ONS</div><div class="gd">Energy- and nutrient-dense food products for special medical purposes, consumed orally in addition to regular meals when dietary intake is insufficient. Evidence shows ONS reduce complications, hospital readmissions, and improve body weight. Clinical benefit typically seen with 300–900 kcal/day (1–3 servings).</div><div class="gn">Can be replaced by locally made fortified foods (lito, sato, kheer) in Nepal.</div></div>
+</div>
+<div class="finaltip"><b>Final day checklist before your TUTH interview:</b><br>
+✓ Know Nepal's double burden statistics by heart (PEM death rate 5.22/100,000; 52% maternal anaemia)<br>
+✓ Cite the Lancet Nepal diabetes RCT (2023) when discussing diabetes MNT — it's the first such trial in Nepal<br>
+✓ Know differences: NRS-2002 vs MUST vs SGA vs GLIM<br>
+✓ Be ready to walk through a full ICU enteral nutrition protocol (24–48 hr, 70% target, protein 100%)<br>
+✓ Know IDDSI levels 0–7 for dysphagia management<br>
+✓ Practice adapting 3+ therapeutic diets to dal-bhat-tarkari format<br>
+✓ Know Nepal's Public Procurement Act 2063 reference for kitchen ethics questions<br>
+✓ Mention HACCP at least once in kitchen management answers<br>
+✓ Prepare your own "Tell me about yourself" answer — personalised, specific, and no longer than 2 minutes<br>
+✓ Prepare 2 questions to ask the panel at the end — shows genuine engagement with the institution
+</div>
+</div><!-- end panel-glos -->
+
+</div><!-- end root -->
+
+<script>
+function tog(header){
+  var body=header.nextElementSibling,arrow=header.querySelector('.arr');
+  var open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  arrow.classList.toggle('open',!open);
+  updateProgress();
+}
+function updateProgress(){
+  var total=document.querySelectorAll('#panel-all .qcard').length;
+  var opened=document.querySelectorAll('#panel-all .qb.open').length;
+  document.getElementById('progfill').style.width=Math.round(opened/total*100)+'%';
+}
+function switchTab(key,el){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('panel-'+key).classList.add('active');
+  if(key!=='all'&&key!=='glos'){
+    var container=document.getElementById(key+'-content');
+    if(!container.hasChildNodes()){
+      var cards=document.querySelectorAll('#panel-all .qcard[data-sections*="'+key+'"]');
+      cards.forEach(function(card){
+        var clone=card.cloneNode(true);
+        clone.querySelector('.qh').setAttribute('onclick','tog(this)');
+        clone.querySelectorAll('.qb').forEach(function(b){b.classList.remove('open');});
+        clone.querySelectorAll('.arr').forEach(function(a){a.classList.remove('open');});
+        container.appendChild(clone);
+      });
+    }
+  }
+}
+</script>
